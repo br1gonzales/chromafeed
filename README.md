@@ -1,5 +1,7 @@
 # ChromaFeed — Social Photo Feed & HTML5 Canvas Studio
 
+**Live Demo:** https://br1gonzales.github.io/chromafeed/
+
 An Instagram-inspired visual social client built with **React 19**, **TypeScript**, **HTML5 2D Canvas**, **SVG overlays**, and **Tailwind CSS v4**. Features an interactive HTML5 Canvas Photo Studio for real-time aspect cropping, filter presets, vignette blending, and freehand vector drawing.
 
 ## Features

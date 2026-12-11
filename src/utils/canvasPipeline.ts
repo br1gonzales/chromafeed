@@ -116,7 +116,7 @@ export function computeAspectCropRect(
 
 export function renderStudioComposite(
   canvas: HTMLCanvasElement,
-  source: CanvasImageSource & { width: number; height: number },
+  source: CanvasImageSource & { width: number; height: number; naturalWidth?: number; naturalHeight?: number },
   options: {
     aspectRatio: AspectRatioPreset;
     adjustments: CanvasAdjustments;
@@ -137,8 +137,8 @@ export function renderStudioComposite(
   ctx.save();
   ctx.filter = buildCanvasFilterCss(options.adjustments);
 
-  const srcW = source.width || width;
-  const srcH = source.height || height;
+  const srcW = source.naturalWidth || source.width || width;
+  const srcH = source.naturalHeight || source.height || height;
   const crop = computeAspectCropRect(
     srcW,
     srcH,
@@ -203,7 +203,7 @@ export const STUDIO_SAMPLE_SCENES: readonly ProceduralArtwork[] = [
     id: 'sunset-coast',
     label: 'Sunset Coast',
     dataUri: encodeSvgDataUri(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#312e81"/>
@@ -224,7 +224,7 @@ export const STUDIO_SAMPLE_SCENES: readonly ProceduralArtwork[] = [
     id: 'tokyo-neon',
     label: 'Neon Grid',
     dataUri: encodeSvgDataUri(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#09090b"/>
@@ -254,7 +254,7 @@ export const STUDIO_SAMPLE_SCENES: readonly ProceduralArtwork[] = [
     id: 'alpine-aurora',
     label: 'Alpine Aurora',
     dataUri: encodeSvgDataUri(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
         <defs>
           <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#042f2e"/>
@@ -282,7 +282,7 @@ export const STUDIO_SAMPLE_SCENES: readonly ProceduralArtwork[] = [
     id: 'botanical-arch',
     label: 'Botanical Arch',
     dataUri: encodeSvgDataUri(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
         <rect width="800" height="800" fill="#fef3c7"/>
         <path d="M180 800 L180 360 A220 220 0 0 1 620 360 L620 800 Z" fill="#d97706" opacity="0.22"/>
         <path d="M240 800 L240 380 A160 160 0 0 1 560 380 L560 800 Z" fill="#065f46"/>
